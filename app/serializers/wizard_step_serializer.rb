@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 class WizardStepSerializer < ApplicationSerializer
-  attributes :id, :next, :previous, :description, :title, :index, :emoji
+  attributes :id, :title, :index, :emoji
   has_many :fields, serializer: WizardFieldSerializer, embed: :objects
 
   def id
@@ -12,24 +12,8 @@ class WizardStepSerializer < ApplicationSerializer
     object.index
   end
 
-  def next
-    object.next.id if object.next.present?
-  end
-
-  def include_next?
-    object.next.present?
-  end
-
-  def previous
-    object.previous.id if object.previous.present?
-  end
-
-  def include_previous?
-    object.previous.present?
-  end
-
   def i18n_key
-    @i18n_key ||= "wizard.step.#{object.id}".underscore
+    @i18n_key ||= "wizard.step.#{object.id}"
   end
 
   def translate(sub_key, vars = nil)
@@ -37,15 +21,6 @@ class WizardStepSerializer < ApplicationSerializer
     return nil unless I18n.exists?(key)
 
     vars.nil? ? I18n.t(key) : I18n.t(key, vars)
-  end
-
-  def description
-    key = object.disabled ? "disabled" : "description"
-    translate(key, object.description_vars)
-  end
-
-  def include_description?
-    description.present?
   end
 
   def title

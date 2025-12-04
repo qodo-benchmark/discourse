@@ -4,12 +4,11 @@ class Wizard
   class StepUpdater
     include ActiveModel::Model
 
-    attr_accessor :refresh_required, :fields
+    attr_accessor :fields
 
     def initialize(current_user, step, fields)
       @current_user = current_user
       @step = step
-      @refresh_required = false
       @fields = fields
       @settings_changed = Set.new
     end
@@ -25,10 +24,6 @@ class Wizard
 
     def success?
       @errors.blank?
-    end
-
-    def refresh_required?
-      @refresh_required
     end
 
     def setting_changed?(id)
@@ -55,7 +50,7 @@ class Wizard
     end
 
     def ensure_changed(id)
-      errors.add(id, "") if @fields[id] == SiteSetting.defaults[id]
+      errors.add(id, "") if @fields[id].to_s == SiteSetting.defaults[id].to_s
     end
 
     def apply_settings(*ids)
