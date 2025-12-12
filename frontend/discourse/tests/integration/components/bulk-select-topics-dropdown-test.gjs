@@ -2,6 +2,7 @@ import { getOwner } from "@ember/owner";
 import { click, render } from "@ember/test-helpers";
 import { module, test } from "qunit";
 import BulkSelectTopicsDropdown from "discourse/components/bulk-select-topics-dropdown";
+import { addUniqueValueToArray } from "discourse/lib/array-tools";
 import BulkSelectHelper from "discourse/lib/bulk-select-helper";
 import { TOPIC_VISIBILITY_REASONS } from "discourse/lib/constants";
 import { setupRenderingTest } from "discourse/tests/helpers/component-test";
@@ -36,7 +37,7 @@ function createBulkSelectHelper(testThis, opts = {}) {
 
   const bulkSelectHelper = new BulkSelectHelper(testThis);
   topics.forEach((t) => {
-    bulkSelectHelper.selected.addObject(t);
+    addUniqueValueToArray(bulkSelectHelper.selected, t);
   });
   return bulkSelectHelper;
 }
@@ -45,20 +46,26 @@ module("Integration | Component | BulkSelectTopicsDropdown", function (hooks) {
   setupRenderingTest(hooks);
 
   test("actions all topics can perform", async function (assert) {
+    // Set the current user as admin so they have permissions
     this.currentUser.admin = true;
+    // Create a bulk select helper with all test topics
     this.bulkSelectHelper = createBulkSelectHelper(this);
 
+    // Render the BulkSelectTopicsDropdown component
     await render(
       <template>
         <BulkSelectTopicsDropdown @bulkSelectHelper={{this.bulkSelectHelper}} />
       </template>
     );
 
+    // Click on the dropdown trigger to open the menu
     await click(".bulk-select-topics-dropdown-trigger");
+    // Assert that there are exactly 7 dropdown menu items
     assert
       .dom(".fk-d-menu__inner-content .dropdown-menu__item")
       .exists({ count: 7 });
 
+    // Check that each expected action exists in the dropdown menu
     [
       "update-notifications",
       "reset-bump-dates",
@@ -68,6 +75,7 @@ module("Integration | Component | BulkSelectTopicsDropdown", function (hooks) {
       "remove-tags",
       "delete-topics",
     ].forEach((action) => {
+      // Verify that the action element exists in the menu
       assert
         .dom(`.fk-d-menu__inner-content .dropdown-menu__item .${action}`)
         .exists();
