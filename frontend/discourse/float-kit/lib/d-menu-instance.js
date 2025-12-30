@@ -5,6 +5,7 @@ import { getOwner, setOwner } from "@ember/owner";
 import { service } from "@ember/service";
 import { MENU } from "discourse/float-kit/lib/constants";
 import FloatKitInstance from "discourse/float-kit/lib/float-kit-instance";
+import { animateClosing } from "discourse/lib/animation-utils";
 
 export default class DMenuInstance extends FloatKitInstance {
   @service menu;
@@ -69,6 +70,8 @@ export default class DMenuInstance extends FloatKitInstance {
     }
 
     await super.close(...arguments);
+
+    await animateClosing(this.content);
 
     if (this.site.mobileView && this.options.modalForMobile && this.expanded) {
       await this.modal.close();
