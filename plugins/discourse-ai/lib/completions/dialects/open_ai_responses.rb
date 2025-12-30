@@ -69,7 +69,7 @@ module DiscourseAi
           if disable_native_tools?
             super
           else
-            tools_dialect.from_raw_tool_call(msg)
+            [thinking_signature_node(message: msg), tools_dialect.from_raw_tool_call(msg)].compact
           end
         end
 
@@ -178,6 +178,7 @@ module DiscourseAi
 
         def hoist_reasoning(messages)
           new_messages = []
+          # Flatten because tool_call_msg can return arrays (e.g., [reasoning_node, function_call_node])
           messages.each do |msg|
             if msg[:content].is_a?(Array)
               reasoning = []
