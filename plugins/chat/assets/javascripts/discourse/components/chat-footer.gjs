@@ -129,7 +129,7 @@ export default class ChatFooter extends Component {
           <DButton
             @route="chat.search"
             @icon="magnifying-glass"
-            @label="chat.search.short_title"
+            @translatedLabel="Search"
             id="c-footer-search"
             class={{concatClass
               "btn-transparent"
