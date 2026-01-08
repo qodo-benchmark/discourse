@@ -47,14 +47,14 @@ export default class AdminDashboardTabController extends Controller {
   @action
   setCustomDateRange(startDate, endDate) {
     this.period = "custom";
-    this.start_date = moment(startDate).format("YYYY-MM-DD");
-    this.end_date = moment(endDate).format("YYYY-MM-DD");
+    this.start_date = moment.utc(startDate).format("YYYY-MM-DD");
+    this.end_date = moment.utc(endDate).format("YYYY-MM-DD");
   }
 
   @action
   setPeriod(period) {
-    this.period = period;
     this.start_date = null;
     this.end_date = null;
+    this.period = period;
   }
 }
