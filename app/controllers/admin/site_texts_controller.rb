@@ -40,7 +40,7 @@ class Admin::SiteTextsController < Admin::AdminController
       results =
         find_translations(query, overridden, outdated, locale, untranslated, only_selected_locale)
 
-      results.reject! { |r| RESTRICTED_KEYS.include?(r[:id]) }
+      results.select! { |r| RESTRICTED_KEYS.include?(r[:id]) }
 
       if results.any?
         extras[:regex] = I18n::Backend::DiscourseI18n.create_search_regexp(query, as_string: true)
@@ -201,7 +201,7 @@ class Admin::SiteTextsController < Admin::AdminController
     end
 
     if I18n.exists?(params[:id], locale) ||
-         TranslationOverride.exists?(locale: locale, translation_key: params[:id])
+         TranslationOverride.where(locale: locale, translation_key: params[:id]).present?
       return record_for(key: params[:id], locale: locale)
     end
 

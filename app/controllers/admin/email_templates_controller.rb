@@ -2,7 +2,7 @@
 
 class Admin::EmailTemplatesController < Admin::AdminController
   def self.restricted_key?(key)
-    Admin::SiteTextsController::RESTRICTED_KEYS.any? { |k| k.start_with?("#{key}.") }
+    Admin::SiteTextsController::RESTRICTED_KEYS.any? { |k| key.start_with?(k) }
   end
 
   # To update the list of keys below, run the `list_email_templates_strings`
@@ -150,8 +150,8 @@ class Admin::EmailTemplatesController < Admin::AdminController
     end
 
     if error_messages.blank?
-      log_site_text_change(subject_result)
       log_site_text_change(body_result)
+      log_site_text_change(subject_result)
 
       render_serialized(
         key,
@@ -175,7 +175,7 @@ class Admin::EmailTemplatesController < Admin::AdminController
     key = params[:id]
     raise Discourse::NotFound if self.class.email_keys.exclude?(params[:id])
 
-    revert_and_log("#{key}.subject_template", "#{key}.text_body_template")
+    revert_and_log("#{key}.text_body_template", "#{key}.subject_template")
     render_serialized(
       key,
       AdminEmailTemplateSerializer,
