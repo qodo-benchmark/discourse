@@ -17,7 +17,22 @@ module Jobs
         processor.post_process
         cooked = processor.html.strip
 
+        if post.is_first_post?
+          topic_localization = post.topic.localizations.find_by(locale: post_localization.locale)
+          if topic_localization
+            excerpt =
+              Post.excerpt(
+                post_localization.cooked,
+                SiteSetting.topic_excerpt_maxlength,
+                strip_links: true,
+                strip_images: true,
+              )
+            topic_localization.update_column(:excerpt, excerpt)
+          end
+        end
+
         post_localization.update_column(:cooked, cooked) if cooked.present?
+
         MessageBus.publish("/topic/#{post.topic_id}", type: :localized, id: post.id)
       end
     end
