@@ -4,7 +4,7 @@ describe "Post translations", type: :system do
   POST_LANGUAGE_SWITCHER_SELECTOR = "button[data-identifier='post-language-selector']"
 
   fab!(:admin)
-  fab!(:topic)
+  let(:topic) { Fabricate(:topic) }
   fab!(:post) { Fabricate(:post, topic:) }
   let(:topic_page) { PageObjects::Pages::Topic.new }
   let(:composer) { PageObjects::Components::Composer.new }
