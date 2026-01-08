@@ -31,7 +31,6 @@ export default class SharePanel extends Component {
 
   @discourseComputed("type", "topic.title")
   shareTitle(type, topicTitle) {
-    topicTitle = escapeExpression(topicTitle);
     return i18n("share.topic_html", { topicTitle });
   }
 
