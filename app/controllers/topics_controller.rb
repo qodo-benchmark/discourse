@@ -937,8 +937,6 @@ class TopicsController < ApplicationController
     params.require(:topic_id)
     params.require(:username)
 
-    guardian.ensure_can_change_post_owner!
-
     begin
       PostOwnerChanger.new(
         post_ids: params[:post_ids].to_a,
