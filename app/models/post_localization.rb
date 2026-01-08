@@ -8,7 +8,6 @@ class PostLocalization < ActiveRecord::Base
   has_many :upload_references, as: :target, dependent: :destroy
   has_many :uploads, through: :upload_references
 
-  validates :post_version, presence: true
   validates :locale, presence: true, length: { maximum: 20 }
   validates :raw, presence: true
   validates :cooked, presence: true
@@ -28,7 +27,6 @@ end
 #
 #  id                :bigint           not null, primary key
 #  post_id           :integer          not null
-#  post_version      :integer          not null
 #  locale            :string(20)       not null
 #  raw               :text             not null
 #  cooked            :text             not null
