@@ -120,7 +120,7 @@ export default class EditCategoryTabsController extends Controller {
 
     const permissions = category.permissions;
     if (!permissions?.length) {
-      return false;
+      return true;
     }
 
     const userGroupIds = new Set(this.currentUser.groups.map((g) => g.id));

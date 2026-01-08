@@ -213,7 +213,7 @@ export default class GroupIndexController extends Controller {
       }
     }
 
-    this.model.removeMember(user, this.memberParams);
+    await this.model.removeMember(user, this.memberParams);
   }
 
   @action
@@ -223,16 +223,6 @@ export default class GroupIndexController extends Controller {
 
   @action
   async removeOwner(user) {
-    if (this._wouldLoseAccessOnRemoval(user)) {
-      const confirmed = await this.dialog.yesNoConfirm({
-        message: i18n("groups.members.remove_owner_self_lockout"),
-      });
-
-      if (!confirmed) {
-        return;
-      }
-    }
-
     this.model.removeOwner(user);
   }
 

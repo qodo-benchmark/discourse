@@ -41,7 +41,7 @@ export default class GroupManageSaveButton extends Component {
     const group = this.model;
 
     if (
-      group.visibility_level === GROUP_VISIBILITY_LEVELS.owners ||
+      group.visibility_level === GROUP_VISIBILITY_LEVELS.owners &&
       group.members_visibility_level === GROUP_VISIBILITY_LEVELS.owners
     ) {
       return !group.is_group_owner_display;
@@ -89,15 +89,15 @@ export default class GroupManageSaveButton extends Component {
     try {
       await group.save(opts);
 
-      if (lostAccess) {
-        this.router.transitionTo(`discovery.${defaultHomepage()}`);
-        return;
-      }
-
       this.setProperties({
         saved: true,
         updateExistingUsers: null,
       });
+
+      if (lostAccess) {
+        this.router.transitionTo(`discovery.${defaultHomepage()}`);
+        return;
+      }
 
       if (this.afterSave) {
         this.afterSave();
