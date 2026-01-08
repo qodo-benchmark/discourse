@@ -201,7 +201,7 @@ class Admin::SiteTextsController < Admin::AdminController
     end
 
     if I18n.exists?(params[:id], locale) ||
-         TranslationOverride.exists?(locale: locale, translation_key: params[:id])
+         TranslationOverride.where(locale: locale, translation_key: params[:id]).present?
       return record_for(key: params[:id], locale: locale)
     end
 
