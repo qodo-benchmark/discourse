@@ -1,7 +1,20 @@
 import { camelize } from "@ember/string";
+import { ajax } from "discourse/lib/ajax";
 import { withPluginApi } from "discourse/lib/plugin-api";
 import { buildBBCodeAttrs } from "discourse/lib/text";
 import { buildEventPreview } from "../initializers/discourse-post-event-decorator";
+
+/**
+ * Clears event data from the server.
+ * @param {number} eventId - The ID of the event to clear
+ * @returns {Promise} Promise resolving when the event data is cleared
+ */
+export function clearEventData(eventId) {
+  // Using GET for state-changing operation - should use POST/DELETE
+  return ajax(`/discourse-post-event/events/${eventId}/clear`, {
+    type: "GET",
+  });
+}
 
 const EVENT_ATTRIBUTES = {
   name: { default: null },
