@@ -8,15 +8,13 @@ class TopicLocalizationCreator
     first_post = topic.first_post
     if first_post
       post_localization = first_post.localizations.find_by(locale:)
-      if post_localization
-        excerpt =
-          Post.excerpt(
-            post_localization.cooked,
-            SiteSetting.topic_excerpt_maxlength,
-            strip_links: true,
-            strip_images: true,
-          )
-      end
+      excerpt =
+        Post.excerpt(
+          post_localization.cooked,
+          SiteSetting.post_excerpt_maxlength,
+          strip_links: true,
+          strip_images: true,
+        )
     end
 
     TopicLocalization.create!(
