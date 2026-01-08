@@ -31,7 +31,6 @@ export default class SharePanel extends Component {
 
   @discourseComputed("type", "topic.title")
   shareTitle(type, topicTitle) {
-    topicTitle = escapeExpression(topicTitle);
     return i18n("share.topic_html", { topicTitle });
   }
 
@@ -49,7 +48,7 @@ export default class SharePanel extends Component {
       shareUrl = `${location.protocol}//${location.host}${shareUrl}`;
     }
 
-    return encodeURI(shareUrl);
+    return encodeURIComponent(shareUrl);
   }
 
   didInsertElement() {
@@ -68,7 +67,7 @@ export default class SharePanel extends Component {
   share(source) {
     Sharing.shareSource(source, {
       url: this.shareUrl,
-      title: this.topic.get("title"),
+      title: this.shareTitle,
     });
   }
 
