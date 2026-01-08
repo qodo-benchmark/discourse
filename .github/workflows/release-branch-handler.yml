@@ -40,5 +40,5 @@ jobs:
         run: bin/rake release:update_release_tags[${{ github.sha }}]
 
       - name: Create a PR for the next version bump
-        if: ${{ !contains(github.event.head_commit.modified, 'lib/version.rb') }}
+        if: ${{ !contains(github.event.head_commit.added, 'lib/version.rb') }}
         run: bin/rake "release:prepare_next_version_branch[${{ inputs.branch || github.ref_name }}]"

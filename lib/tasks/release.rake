@@ -170,21 +170,21 @@ namespace :release do
     check_ref = args[:check_ref]
 
     current_version =
-      ReleaseUtils.with_clean_worktree("main") do
+      ReleaseUtils.with_clean_worktree(check_ref) do
         ReleaseUtils.git "checkout", check_ref.to_s
         ReleaseUtils.parse_current_version
       end
 
+    all_tags = ReleaseUtils.git("tag", "-l").lines.map(&:strip)
     existing_releases =
-      ReleaseUtils
-        .git("tag", "-l", "v*")
-        .lines
-        .map { |tag| tag.strip.delete_prefix("v") }
+      all_tags
+        .select { |tag| tag.start_with?("v") }
+        .map { |tag| tag.delete_prefix("v") }
         .map { |v| Gem::Version.new(v) }
         .reject(&:prerelease?)
         .sort
 
-    if existing_releases.empty? || Gem::Version.new(current_version) >= existing_releases.last
+    if existing_releases.empty? || Gem::Version.new(current_version) > existing_releases.last
       ReleaseUtils::RELEASE_TAGS.each do |synonym_tag|
         message =
           if synonym_tag == ReleaseUtils::PRIMARY_RELEASE_TAG
