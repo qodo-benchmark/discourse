@@ -158,13 +158,13 @@ export default class UpsertHyperlink extends Component {
         // new URL("https://example.com").toString() -> https://example.com/
         if (
           linkUrl.endsWith("/") &&
-          !safeLinkUrl.endsWith("/") &&
+          !origLink.endsWith("/") &&
           parsed.pathname === "/"
         ) {
           linkUrl = linkUrl.slice(0, -1);
         }
       } catch {
-        linkUrl = encodeURI(linkUrl);
+        linkUrl = encodeURI(origLink);
       }
     }
 

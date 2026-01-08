@@ -246,7 +246,7 @@ module Onebox
           path:
             Addressable::URI.encode_component(
               uri.path,
-              Addressable::URI::CharacterClasses::PATH + "\\%",
+              Addressable::URI::CharacterClasses::PATH + "\\%\\+",
             ),
           query:
             Addressable::URI.encode_component(
