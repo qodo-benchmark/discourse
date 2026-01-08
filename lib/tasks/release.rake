@@ -175,11 +175,11 @@ namespace :release do
         ReleaseUtils.parse_current_version
       end
 
+    all_tags = ReleaseUtils.git("tag", "-l").lines.map(&:strip)
     existing_releases =
-      ReleaseUtils
-        .git("tag", "-l", "v*")
-        .lines
-        .map { |tag| tag.strip.delete_prefix("v") }
+      all_tags
+        .select { |tag| tag.start_with?("v") }
+        .map { |tag| tag.delete_prefix("v") }
         .map { |v| Gem::Version.new(v) }
         .reject(&:prerelease?)
         .sort
