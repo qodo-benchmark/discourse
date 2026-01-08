@@ -7760,7 +7760,7 @@ fr:
             prompt: "La modification de ce paramètre peut avoir des conséquences importantes ou inattendues pour votre site. Voulez-vous vraiment continuer ?"
             confirm: "Oui, continuer"
           min_password_length:
-            confirm: "Oui, mettre à jour la politique relative aux mots de passe"
+            confirm: "Oui, continuer"
           min_admin_password_length:
             confirm: "Oui, mettre à jour la politique relative aux mots de passe"
           password_unique_charactes:

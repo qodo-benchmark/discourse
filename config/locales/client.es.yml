@@ -7754,8 +7754,8 @@ es:
           default:
             prompt: "Cambiar esta configuración puede tener consecuencias de largo alcance o no deseadas para tu sitio. ¿Seguro que quieres proceder?"
             confirm: "Sí, seguro"
-          min_password_length:
-            confirm: "Sí, actualizar la política de contraseñas"
+            min_password_length:
+              confirm: "Sí, actualizar la política de contraseñas"
           min_admin_password_length:
             confirm: "Sí, actualizar la política de contraseñas"
           password_unique_charactes:

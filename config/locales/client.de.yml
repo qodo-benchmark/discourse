@@ -7863,7 +7863,6 @@ de:
           min_password_length:
             confirm: "Ja, Passwortrichtlinie aktualisieren"
           min_admin_password_length:
-            confirm: "Ja, Passwortrichtlinie aktualisieren"
           password_unique_charactes:
             confirm: "Ja, Passwortrichtlinie aktualisieren"
           block_common_passwords:

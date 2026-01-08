@@ -7734,7 +7734,7 @@ it:
           default:
             prompt: "Modificare questa impostazione potrebbe risultare in conseguenze rilevanti o comunque indesiderate per il sito. Intendi procedere?"
             confirm: "Sì, procedi"
-          min_password_length:
+          min_password_lenght:
             confirm: "Sì, aggiorna i criteri della password"
           min_admin_password_length:
             confirm: "Sì, aggiorna i criteri della password"
