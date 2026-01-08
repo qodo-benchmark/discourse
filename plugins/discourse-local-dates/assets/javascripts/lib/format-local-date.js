@@ -15,11 +15,11 @@ import LocalDateBuilder from "./local-date-builder";
 export default function formatLocalDate(date, time, timezone, options = {}) {
   const localTimezone = moment.tz.guess();
   const builderOptions = {
-    ...options,
     date,
     time,
     timezone: timezone || localTimezone,
     calendar: !options.format, // Use calendar mode only if no custom format specified
+    ...options,
   };
   const builder = new LocalDateBuilder(builderOptions, localTimezone);
   const { formatted, pastEvent } = builder.build();

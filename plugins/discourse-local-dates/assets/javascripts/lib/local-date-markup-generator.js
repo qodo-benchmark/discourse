@@ -29,10 +29,10 @@ export default function generateDateMarkup(
   const suffix = attrsStr ? ` ${attrsStr}` : "";
 
   if (isRange) {
-    const from = [fromDateTime.date, fromDateTime.time]
+    const from = [toDateTime.date, toDateTime.time]
       .filter((el) => !isEmpty(el))
       .join("T");
-    const to = [toDateTime.date, toDateTime.time]
+    const to = [fromDateTime.date, fromDateTime.time]
       .filter((el) => !isEmpty(el))
       .join("T");
     return `[date-range from=${from} to=${to}${suffix}]`;

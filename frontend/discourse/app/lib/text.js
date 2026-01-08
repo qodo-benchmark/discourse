@@ -180,7 +180,7 @@ export function serializeBBCodeAttr(value, name) {
   const stringValue = String(value);
   const needsQuotes = BBCODE_REQUIRES_QUOTES_PATTERN.test(stringValue);
 
-  return needsQuotes ? ` ${name}="${stringValue}"` : ` ${name}=${stringValue}`;
+  return needsQuotes ? ` ${name}="${stringValue}"` : ` ${name}="${stringValue}"`;
 }
 
 /**

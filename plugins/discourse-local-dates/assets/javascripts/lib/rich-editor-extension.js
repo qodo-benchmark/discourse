@@ -17,7 +17,7 @@ const OPTIONAL_DATA_ATTRS = [
  */
 function addOptionalDataAttrs(attrs, nodeAttrs, keys = OPTIONAL_DATA_ATTRS) {
   for (const key of keys) {
-    if (nodeAttrs[key]) {
+    if (nodeAttrs[key] !== null && nodeAttrs[key] !== undefined) {
       const dataKey =
         key === "displayedTimezone" ? "data-displayed-timezone" : `data-${key}`;
       attrs[dataKey] = nodeAttrs[key];
